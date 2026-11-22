@@ -66,6 +66,11 @@ button:focus-visible {
   font-weight: 750;
   letter-spacing: -0.035em;
   text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.brand:hover {
+  color: var(--color-accent-dark);
 }
 
 .brand span {
@@ -74,12 +79,42 @@ button:focus-visible {
 
 .nav-toggle {
   display: none;
+  gap: 10px;
   border: 0;
   background: transparent;
   color: var(--color-ink);
   font: inherit;
   font-weight: 650;
   cursor: pointer;
+}
+
+.nav-toggle-icon {
+  display: grid;
+  width: 20px;
+  height: 15px;
+  align-content: space-between;
+}
+
+.nav-toggle-icon span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform-origin: center;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon span:first-child {
+  transform: translateY(6.5px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon span:last-child {
+  transform: translateY(-6.5px) rotate(-45deg);
 }
 
 .site-nav {
@@ -89,16 +124,34 @@ button:focus-visible {
 }
 
 .site-nav a {
+  position: relative;
   color: var(--color-muted);
   font-size: 0.94rem;
   font-weight: 600;
   text-decoration: none;
-  transition: color 160ms ease;
+  transition: color 160ms ease, transform 160ms ease;
+}
+
+.site-nav a::after {
+  position: absolute;
+  right: 0;
+  bottom: -5px;
+  left: 0;
+  height: 2px;
+  background: var(--color-accent);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms ease;
 }
 
 .site-nav a:hover,
 .site-nav a[aria-current="page"] {
   color: var(--color-accent-dark);
+}
+
+.site-nav a[aria-current="page"]::after {
+  transform: scaleX(1);
 }
 
 main {
@@ -126,6 +179,7 @@ h2,
 h3 {
   line-height: 1.15;
   letter-spacing: -0.045em;
+  text-wrap: balance;
 }
 
 h1 {
@@ -212,9 +266,18 @@ h3 {
   padding: 88px 0 50px;
 }
 
+.page-intro > .eyebrow {
+  margin-bottom: 18px;
+}
+
 .page-intro h1 {
   max-width: 800px;
+  margin-bottom: 20px;
   font-size: clamp(2.8rem, 6vw, 4.5rem);
+}
+
+.page-intro > .lead {
+  margin-bottom: 0;
 }
 
 .home-hero {
@@ -247,6 +310,7 @@ h3 {
   overflow: hidden;
   border-radius: 28px;
   background: var(--color-green);
+  transition: transform 220ms ease, box-shadow 220ms ease;
 }
 
 .profile-photo {
@@ -261,6 +325,7 @@ h3 {
   object-fit: cover;
   object-position: 42% center;
   box-shadow: 0 12px 30px rgb(32 35 31 / 14%);
+  transition: transform 220ms ease;
 }
 
 .hero-card::after {
@@ -433,6 +498,7 @@ h3 {
   border: 1px solid var(--color-line);
   border-radius: 18px;
   background: var(--color-white);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
 .milestone-card .eyebrow,
@@ -471,7 +537,7 @@ h3 {
   font-weight: 650;
   white-space: nowrap;
   cursor: pointer;
-  transition: border-color 160ms ease, background 160ms ease;
+  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
 }
 
 .badge-button:hover {
@@ -540,6 +606,7 @@ h3 {
   border: 1px solid var(--color-line);
   border-radius: 20px;
   background: var(--color-white);
+  transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
 }
 
 .project-card img {
@@ -547,6 +614,7 @@ h3 {
   width: 100%;
   aspect-ratio: 1.64;
   object-fit: cover;
+  transition: transform 350ms ease;
 }
 
 .project-copy {
@@ -564,6 +632,68 @@ h3 {
   color: var(--color-muted);
 }
 
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 520ms ease var(--reveal-delay, 0ms),
+    transform 520ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (hover: hover) {
+  .site-nav a:hover {
+    transform: translateY(-1px);
+  }
+
+  .site-nav a:hover::after {
+    transform: scaleX(1);
+  }
+
+  .github-link {
+    transition: color 160ms ease, transform 160ms ease;
+  }
+
+  .github-link:hover {
+    transform: translateY(-1px);
+  }
+
+  .hero-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px rgb(32 35 31 / 8%);
+  }
+
+  .hero-card:hover .profile-photo {
+    transform: scale(1.015);
+  }
+
+  .milestone-card:hover {
+    transform: translateY(-2px);
+    border-color: #d3d8cd;
+    box-shadow: 0 12px 28px rgb(32 35 31 / 6%);
+  }
+
+  .badge-button:hover {
+    transform: translateY(-1px);
+  }
+
+  .project-card:hover,
+  .project-card:focus-within {
+    transform: translateY(-4px);
+    border-color: #d3d8cd;
+    box-shadow: 0 16px 36px rgb(32 35 31 / 9%);
+  }
+
+  .project-card:hover img,
+  .project-card:focus-within img {
+    transform: scale(1.025);
+  }
+}
+
 @media (max-width: 640px) {
   .container {
     width: min(100% - 36px, var(--content-width));
@@ -579,6 +709,7 @@ h3 {
     display: inline-flex;
     min-height: 44px;
     align-items: center;
+    justify-content: center;
     padding: 8px 0 8px 12px;
   }
 
@@ -690,5 +821,10 @@ h3 {
   *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
   }
 }

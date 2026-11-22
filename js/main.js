@@ -2,15 +2,24 @@ const menuButton = document.querySelector(".nav-toggle");
 const navigation = document.querySelector(".site-nav");
 
 if (menuButton && navigation) {
+  const mobileNavigation = window.matchMedia("(max-width: 640px)");
+  const menuLabel = menuButton.querySelector(".nav-toggle-label");
+
+  const setMenuOpen = (isOpen) => {
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+    navigation.classList.toggle("is-open", isOpen);
+    if (menuLabel) {
+      menuLabel.textContent = isOpen ? "Close" : "Menu";
+    }
+  };
+
   const closeMenu = () => {
-    menuButton.setAttribute("aria-expanded", "false");
-    navigation.classList.remove("is-open");
+    setMenuOpen(false);
   };
 
   menuButton.addEventListener("click", () => {
     const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
-    menuButton.setAttribute("aria-expanded", String(!isExpanded));
-    navigation.classList.toggle("is-open", !isExpanded);
+    setMenuOpen(!isExpanded);
   });
 
   navigation.addEventListener("click", (event) => {
@@ -21,6 +30,12 @@ if (menuButton && navigation) {
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
+      closeMenu();
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (!mobileNavigation.matches) {
       closeMenu();
     }
   });
@@ -63,5 +78,31 @@ if (badgeButtons.length > 0 && badgeCount && badgeProgress && resetBadgesButton)
       button.querySelector(".badge-button-label").textContent = "Unlock badge";
     });
     updateBadgeProgress();
+  });
+}
+
+if (
+  "IntersectionObserver" in window &&
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+) {
+  const revealTargets = document.querySelectorAll(
+    "main > section, .project-card, .milestone"
+  );
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.1, rootMargin: "0px 0px -32px 0px" }
+  );
+
+  revealTargets.forEach((element, index) => {
+    element.classList.add("scroll-reveal");
+    element.style.setProperty("--reveal-delay", `${(index % 3) * 70}ms`);
+    revealObserver.observe(element);
   });
 }

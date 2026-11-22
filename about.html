@@ -25,29 +25,90 @@
 
     <main>
       <section class="container page-intro" aria-labelledby="about-title">
-        <p class="eyebrow">About me</p>
-        <h1 id="about-title">A little about my journey.</h1>
+        <p class="eyebrow">My journey</p>
+        <h1 id="about-title">Milestones I’m building on.</h1>
+        <p class="lead">
+          Explore my academic and project milestones. Unlock a badge for each
+          achievement as you go.
+        </p>
       </section>
 
-      <section class="container about-content" aria-label="Background">
-        <div class="about-copy">
-          <h2>Hi, I’m Aisha.</h2>
-          <p>
-            I scored 678.3 points in the DIM exam and have been admitted to ADA
-            University. Reaching this milestone is an important part of my
-            academic journey.
-          </p>
-          <p>
-            I’m also documenting the work I do with my team and sharing projects
-            as they develop. This portfolio is a place to keep that progress
-            together.
-          </p>
+      <section class="container journey-section" aria-label="Interactive milestones">
+        <div class="journey-header">
+          <div>
+            <p class="eyebrow">Achievement trail</p>
+            <h2>Follow the journey</h2>
+          </div>
+          <aside class="badge-progress" aria-label="Badge progress">
+            <div class="progress-label">
+              <span>Badges unlocked</span>
+              <strong id="badge-count" aria-live="polite">0 of 3</strong>
+            </div>
+            <div
+              class="progress-track"
+              id="badge-progress"
+              role="progressbar"
+              aria-label="Achievement badges unlocked"
+              aria-valuemin="0"
+              aria-valuemax="3"
+              aria-valuenow="0"
+            >
+              <span class="progress-fill"></span>
+            </div>
+            <button class="badge-reset" type="button" disabled>Reset badges</button>
+          </aside>
         </div>
-        <aside class="about-fact">
-          <h2>Academic milestone</h2>
-          <p><strong>678.3 points</strong><br>DIM exam</p>
-          <p><strong>ADA University</strong><br>Admitted</p>
-        </aside>
+
+        <ol class="milestone-list">
+          <li class="milestone">
+            <span class="milestone-number" aria-hidden="true">01</span>
+            <article class="milestone-card">
+              <p class="eyebrow">Exam milestone</p>
+              <h3>A score to be proud of</h3>
+              <p>I scored 678.3 points in the DIM exam.</p>
+              <button class="badge-button" type="button" aria-pressed="false" aria-label="DIM exam achievement badge">
+                <span class="badge-icon" aria-hidden="true">01</span>
+                <span class="badge-button-label">Unlock badge</span>
+              </button>
+            </article>
+          </li>
+          <li class="milestone">
+            <span class="milestone-number" aria-hidden="true">02</span>
+            <article class="milestone-card">
+              <p class="eyebrow">Academic milestone</p>
+              <h3>Admitted to ADA University</h3>
+              <p>A new chapter in my academic journey.</p>
+              <button class="badge-button" type="button" aria-pressed="false" aria-label="ADA University admission achievement badge">
+                <span class="badge-icon" aria-hidden="true">02</span>
+                <span class="badge-button-label">Unlock badge</span>
+              </button>
+            </article>
+          </li>
+          <li class="milestone">
+            <span class="milestone-number" aria-hidden="true">03</span>
+            <article class="milestone-card">
+              <p class="eyebrow">Team project</p>
+              <h3>Documenting how we work</h3>
+              <p>I documented the team's work process and we scored 8.5 points.</p>
+              <button class="badge-button" type="button" aria-pressed="false" aria-label="Team process documentation achievement badge">
+                <span class="badge-icon" aria-hidden="true">03</span>
+                <span class="badge-button-label">Unlock badge</span>
+              </button>
+            </article>
+          </li>
+          <li class="milestone">
+            <span class="milestone-number" aria-hidden="true">04</span>
+            <article class="milestone-card milestone-current">
+              <p class="eyebrow">In progress</p>
+              <h3>What I’m exploring next</h3>
+              <p>Hour of Code is coming soon, and we are now working on Robotics.</p>
+              <div class="project-statuses" aria-label="Current project statuses">
+                <span>Hour of Code · Soon</span>
+                <span>Robotics · In progress</span>
+              </div>
+            </article>
+          </li>
+        </ol>
       </section>
     </main>
 

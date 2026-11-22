@@ -25,3 +25,43 @@ if (menuButton && navigation) {
     }
   });
 }
+
+const badgeButtons = Array.from(document.querySelectorAll(".badge-button"));
+const badgeCount = document.querySelector("#badge-count");
+const badgeProgress = document.querySelector("#badge-progress");
+const resetBadgesButton = document.querySelector(".badge-reset");
+
+if (badgeButtons.length > 0 && badgeCount && badgeProgress && resetBadgesButton) {
+  const updateBadgeProgress = () => {
+    const unlockedCount = badgeButtons.filter(
+      (button) => button.getAttribute("aria-pressed") === "true"
+    ).length;
+
+    badgeCount.textContent = `${unlockedCount} of ${badgeButtons.length}`;
+    badgeProgress.setAttribute("aria-valuenow", String(unlockedCount));
+    badgeProgress.querySelector(".progress-fill").style.width =
+      `${(unlockedCount / badgeButtons.length) * 100}%`;
+    resetBadgesButton.disabled = unlockedCount === 0;
+  };
+
+  badgeButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const isUnlocked = button.getAttribute("aria-pressed") === "true";
+      button.setAttribute("aria-pressed", String(!isUnlocked));
+      button.classList.toggle("is-unlocked", !isUnlocked);
+      button.querySelector(".badge-button-label").textContent = isUnlocked
+        ? "Unlock badge"
+        : "Badge unlocked";
+      updateBadgeProgress();
+    });
+  });
+
+  resetBadgesButton.addEventListener("click", () => {
+    badgeButtons.forEach((button) => {
+      button.setAttribute("aria-pressed", "false");
+      button.classList.remove("is-unlocked");
+      button.querySelector(".badge-button-label").textContent = "Unlock badge";
+    });
+    updateBadgeProgress();
+  });
+}

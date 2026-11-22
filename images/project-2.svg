@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" role="img" aria-labelledby="title desc">
+  <title id="title">Hour of Code illustration</title>
+  <desc id="desc">A laptop displaying colorful code blocks on a deep green background.</desc>
+  <rect width="720" height="440" rx="28" fill="#dfe9df"/>
+  <circle cx="577" cy="104" r="60" fill="#c6d9c8"/>
+  <circle cx="132" cy="330" r="42" fill="#ecd7bb"/>
+  <rect x="132" y="75" width="456" height="278" rx="20" fill="#26342f"/>
+  <rect x="149" y="92" width="422" height="243" rx="9" fill="#17211e"/>
+  <circle cx="360" cy="84" r="3" fill="#768579"/>
+  <g font-family="monospace" font-size="19" font-weight="700">
+    <text x="184" y="145" fill="#f0a77e">&lt;code&gt;</text>
+    <text x="218" y="183" fill="#d8e6c6">learn();</text>
+    <text x="218" y="221" fill="#e4bd70">build(&quot;ideas&quot;);</text>
+    <text x="218" y="259" fill="#d8e6c6">repeat();</text>
+    <text x="184" y="297" fill="#f0a77e">&lt;/code&gt;</text>
+  </g>
+  <path d="M104 354h512l-34 31H138z" fill="#a9b5a9"/>
+  <path d="M302 356h116l-8 12h-99z" fill="#879589"/>
+  <path d="M200 119h5m8 0h5" stroke="#758477" stroke-width="5" stroke-linecap="round"/>
+</svg>

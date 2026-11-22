@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" role="img" aria-labelledby="title desc">
+  <title id="title">Team process notes illustration</title>
+  <desc id="desc">A notebook with organized notes, a checklist, and a warm orange pencil.</desc>
+  <rect width="720" height="440" rx="28" fill="#f3e8d8"/>
+  <circle cx="603" cy="93" r="52" fill="#e7b092"/>
+  <path d="M92 356c105-40 402-40 528 0" fill="none" stroke="#d4c3ae" stroke-width="5" stroke-linecap="round"/>
+  <rect x="176" y="69" width="353" height="282" rx="18" fill="#fffdf7"/>
+  <rect x="176" y="69" width="68" height="282" rx="18" fill="#31443a"/>
+  <path d="M244 69h-50a18 18 0 0 0-18 18v246a18 18 0 0 0 18 18h50" fill="#31443a"/>
+  <g fill="#e1e9de">
+    <circle cx="210" cy="123" r="7"/><circle cx="210" cy="177" r="7"/><circle cx="210" cy="231" r="7"/><circle cx="210" cy="285" r="7"/>
+  </g>
+  <text x="278" y="128" fill="#26342b" font-family="Arial, sans-serif" font-size="24" font-weight="700">OUR PROCESS</text>
+  <rect x="278" y="151" width="194" height="7" rx="4" fill="#e5e7df"/>
+  <g stroke="#d65b35" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m281 195 7 7 12-15"/><path d="m281 247 7 7 12-15"/><path d="m281 299 7 7 12-15"/>
+  </g>
+  <g fill="#657068">
+    <rect x="316" y="193" width="150" height="6" rx="3"/><rect x="316" y="205" width="112" height="5" rx="3"/>
+    <rect x="316" y="245" width="168" height="6" rx="3"/><rect x="316" y="257" width="132" height="5" rx="3"/>
+    <rect x="316" y="297" width="142" height="6" rx="3"/><rect x="316" y="309" width="104" height="5" rx="3"/>
+  </g>
+  <g transform="rotate(35 552 261)">
+    <rect x="530" y="157" width="24" height="193" rx="10" fill="#d65b35"/>
+    <path d="m530 350 12 30 12-30" fill="#e6bb86"/>
+    <path d="m539 374 3 8 3-8" fill="#26342b"/>
+    <rect x="530" y="157" width="24" height="25" rx="8" fill="#f0aa82"/>
+  </g>
+</svg>

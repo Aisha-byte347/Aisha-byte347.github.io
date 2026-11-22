@@ -26,16 +26,26 @@
 
     <main>
       <section class="container home-hero" aria-labelledby="home-title">
-        <div>
+        <div class="home-copy">
           <p class="eyebrow">Hello, I’m Aisha</p>
           <h1 id="home-title">Aisha <span>Umudaliyeva</span></h1>
           <p class="lead">
             I scored 678.3 points in the DIM exam and have been admitted to ADA University.
             This is where I share a little about my background and the projects I’m working on.
           </p>
-          <a class="button-link" href="projects.html">Explore my projects</a>
+          <p class="focus-highlight">
+            <span>My next academic chapter is at ADA University. In my project work, I’m exploring</span>
+            <span class="focus-rotator" aria-hidden="true">
+              <span id="focus-word">team documentation</span><span class="typing-caret"></span>
+            </span>
+            <span class="visually-hidden">My current projects include team process documentation, Hour of Code, and Robotics.</span>
+          </p>
+          <div class="button-group">
+            <a class="button-link" href="projects.html">Explore my projects</a>
+            <a class="button-link button-link-secondary" href="about.html">Learn More About Me</a>
+          </div>
         </div>
-        <aside class="hero-card" aria-label="DIM exam result">
+        <aside class="hero-card" data-tilt aria-label="DIM exam result">
           <img
             class="profile-photo"
             src="images/profile.jpg"
@@ -47,14 +57,34 @@
         </aside>
       </section>
 
-      <section class="container home-note" aria-labelledby="welcome-title">
-        <p class="eyebrow">A little about me</p>
-        <h2 id="welcome-title">Learning, documenting, building.</h2>
-        <p>
-          My portfolio brings together my academic background and project work.
-          Visit the About page to read more, or browse the Projects page for what
-          our team has done and what we’re exploring next.
-        </p>
+      <section class="container quick-highlights" aria-labelledby="highlights-title">
+        <div class="highlights-heading">
+          <div>
+            <p class="eyebrow">Quick highlights</p>
+            <h2 id="highlights-title">A few milestones and interests.</h2>
+          </div>
+          <p>Small snapshots of my academic journey, team project, and current work.</p>
+        </div>
+        <div class="highlight-grid">
+          <article class="highlight-card" data-tilt>
+            <p class="eyebrow">Academic achievement</p>
+            <p class="highlight-value">678.3</p>
+            <h3>DIM exam</h3>
+            <p>I scored 678.3 points and was admitted to ADA University.</p>
+          </article>
+          <article class="highlight-card" data-tilt>
+            <p class="eyebrow">Teamwork</p>
+            <p class="highlight-value">8.5 points</p>
+            <h3>Process documentation</h3>
+            <p>I documented the team's work process for our project.</p>
+          </article>
+          <article class="highlight-card" data-tilt>
+            <p class="eyebrow">Interests in progress</p>
+            <p class="highlight-value">Coding + robotics</p>
+            <h3>Exploring what’s next</h3>
+            <p>Hour of Code is coming soon, and we are now working on Robotics.</p>
+          </article>
+        </div>
       </section>
     </main>
 

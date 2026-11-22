@@ -1,5 +1,6 @@
 const menuButton = document.querySelector(".nav-toggle");
 const navigation = document.querySelector(".site-nav");
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 if (menuButton && navigation) {
   const mobileNavigation = window.matchMedia("(max-width: 640px)");
@@ -38,6 +39,72 @@ if (menuButton && navigation) {
     if (!mobileNavigation.matches) {
       closeMenu();
     }
+  });
+}
+
+const focusWord = document.querySelector("#focus-word");
+
+if (focusWord && !prefersReducedMotion) {
+  const focusAreas = ["team documentation", "Hour of Code", "robotics"];
+  let wordIndex = 0;
+  let characterIndex = focusAreas[wordIndex].length;
+  let deleting = true;
+
+  const typeNextCharacter = () => {
+    const word = focusAreas[wordIndex];
+
+    if (deleting) {
+      if (characterIndex <= 1) {
+        wordIndex = (wordIndex + 1) % focusAreas.length;
+        characterIndex = 1;
+        deleting = false;
+        focusWord.textContent = focusAreas[wordIndex].slice(0, characterIndex);
+        window.setTimeout(typeNextCharacter, 76);
+        return;
+      }
+
+      characterIndex -= 1;
+      focusWord.textContent = word.slice(0, characterIndex);
+      window.setTimeout(typeNextCharacter, 42);
+      return;
+    }
+
+    const nextWord = focusAreas[wordIndex];
+    characterIndex += 1;
+    focusWord.textContent = nextWord.slice(0, characterIndex);
+    if (characterIndex === nextWord.length) {
+      deleting = true;
+      window.setTimeout(typeNextCharacter, 1400);
+      return;
+    }
+    window.setTimeout(typeNextCharacter, 76);
+  };
+
+  window.setTimeout(typeNextCharacter, 1400);
+}
+
+const tiltCards = document.querySelectorAll("[data-tilt]");
+const supportsPointerTilt = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+if (supportsPointerTilt && !prefersReducedMotion) {
+  tiltCards.forEach((card) => {
+    card.addEventListener("pointermove", (event) => {
+      const bounds = card.getBoundingClientRect();
+      const pointerX = Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width));
+      const pointerY = Math.min(1, Math.max(0, (event.clientY - bounds.top) / bounds.height));
+
+      card.style.setProperty("--tilt-x", `${((0.5 - pointerY) * 8).toFixed(2)}deg`);
+      card.style.setProperty("--tilt-y", `${((pointerX - 0.5) * 8).toFixed(2)}deg`);
+      card.style.setProperty("--glow-x", `${(pointerX * 100).toFixed(1)}%`);
+      card.style.setProperty("--glow-y", `${(pointerY * 100).toFixed(1)}%`);
+    });
+
+    card.addEventListener("pointerleave", () => {
+      card.style.setProperty("--tilt-x", "0deg");
+      card.style.setProperty("--tilt-y", "0deg");
+      card.style.setProperty("--glow-x", "50%");
+      card.style.setProperty("--glow-y", "50%");
+    });
   });
 }
 
@@ -83,7 +150,7 @@ if (badgeButtons.length > 0 && badgeCount && badgeProgress && resetBadgesButton)
 
 if (
   "IntersectionObserver" in window &&
-  !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  !prefersReducedMotion
 ) {
   const revealTargets = document.querySelectorAll(
     "main > section, .project-card, .milestone"

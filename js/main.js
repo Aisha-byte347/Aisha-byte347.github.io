@@ -108,43 +108,192 @@ if (supportsPointerTilt && !prefersReducedMotion) {
   });
 }
 
-const badgeButtons = Array.from(document.querySelectorAll(".badge-button"));
-const badgeCount = document.querySelector("#badge-count");
-const badgeProgress = document.querySelector("#badge-progress");
-const resetBadgesButton = document.querySelector(".badge-reset");
+const checkpointButtons = Array.from(document.querySelectorAll(".quest-badge"));
+const questXp = document.querySelector("#quest-xp");
+const questProgress = document.querySelector("#quest-progress");
+const resetQuestButton = document.querySelector(".badge-reset");
 
-if (badgeButtons.length > 0 && badgeCount && badgeProgress && resetBadgesButton) {
-  const updateBadgeProgress = () => {
-    const unlockedCount = badgeButtons.filter(
-      (button) => button.getAttribute("aria-pressed") === "true"
+if (checkpointButtons.length > 0) {
+  const progressFill = questProgress?.querySelector(".progress-fill");
+  if (!questXp || !questProgress || !progressFill || !resetQuestButton) {
+    throw new Error("Quest progress elements are missing from the About page.");
+  }
+
+  const checkpointDetails = checkpointButtons.map((button) => {
+    const detailId = button.getAttribute("aria-controls");
+    const details = detailId ? document.getElementById(detailId) : null;
+    if (!details) {
+      throw new Error("A quest checkpoint is missing its detail panel.");
+    }
+    return details;
+  });
+
+  const updateQuestProgress = () => {
+    const earnedXp = checkpointButtons.reduce(
+      (total, button) =>
+        button.getAttribute("aria-expanded") === "true"
+          ? total + Number(button.dataset.xp)
+          : total,
+      0
+    );
+    const maxXp = checkpointButtons.reduce(
+      (total, button) => total + Number(button.dataset.xp),
+      0
+    );
+    const unlockedCount = checkpointButtons.filter(
+      (button) => button.getAttribute("aria-expanded") === "true"
     ).length;
 
-    badgeCount.textContent = `${unlockedCount} of ${badgeButtons.length}`;
-    badgeProgress.setAttribute("aria-valuenow", String(unlockedCount));
-    badgeProgress.querySelector(".progress-fill").style.width =
-      `${(unlockedCount / badgeButtons.length) * 100}%`;
-    resetBadgesButton.disabled = unlockedCount === 0;
+    questXp.textContent = `${earnedXp} / ${maxXp} XP`;
+    questProgress.setAttribute("aria-valuemax", String(maxXp));
+    questProgress.setAttribute("aria-valuenow", String(earnedXp));
+    questProgress.setAttribute(
+      "aria-valuetext",
+      `${unlockedCount} of ${checkpointButtons.length} checkpoints unlocked`
+    );
+    progressFill.style.width = `${(earnedXp / maxXp) * 100}%`;
+    resetQuestButton.disabled = earnedXp === 0;
   };
 
-  badgeButtons.forEach((button) => {
+  const setCheckpointUnlocked = (button, details, isUnlocked) => {
+    button.setAttribute("aria-expanded", String(isUnlocked));
+    button.classList.toggle("is-unlocked", isUnlocked);
+    button.closest(".milestone-card").classList.toggle("is-unlocked", isUnlocked);
+    details.hidden = !isUnlocked;
+    button.querySelector(".badge-front").setAttribute("aria-hidden", String(isUnlocked));
+    button.querySelector(".badge-back").setAttribute("aria-hidden", String(!isUnlocked));
+  };
+
+  checkpointButtons.forEach((button, index) => {
     button.addEventListener("click", () => {
-      const isUnlocked = button.getAttribute("aria-pressed") === "true";
-      button.setAttribute("aria-pressed", String(!isUnlocked));
-      button.classList.toggle("is-unlocked", !isUnlocked);
-      button.querySelector(".badge-button-label").textContent = isUnlocked
-        ? "Unlock badge"
-        : "Badge unlocked";
-      updateBadgeProgress();
+      const isUnlocked = button.getAttribute("aria-expanded") === "true";
+      setCheckpointUnlocked(button, checkpointDetails[index], !isUnlocked);
+      updateQuestProgress();
     });
   });
 
-  resetBadgesButton.addEventListener("click", () => {
-    badgeButtons.forEach((button) => {
-      button.setAttribute("aria-pressed", "false");
-      button.classList.remove("is-unlocked");
-      button.querySelector(".badge-button-label").textContent = "Unlock badge";
+  resetQuestButton.addEventListener("click", () => {
+    checkpointButtons.forEach((button, index) => {
+      setCheckpointUnlocked(button, checkpointDetails[index], false);
     });
-    updateBadgeProgress();
+    updateQuestProgress();
+  });
+  updateQuestProgress();
+}
+
+const quizPlay = document.querySelector("#quiz-play");
+
+if (quizPlay) {
+  const quizComplete = document.querySelector("#quiz-complete");
+  const quizQuestion = document.querySelector("#quiz-question");
+  const quizCounter = document.querySelector("#quiz-counter");
+  const quizFeedback = document.querySelector("#quiz-feedback");
+  const quizNext = document.querySelector("#quiz-next");
+  const quizRestart = document.querySelector("#quiz-restart");
+  const quizResult = document.querySelector("#quiz-result");
+  const quizAnswers = Array.from(document.querySelectorAll(".quiz-answer"));
+  const questions = [
+    {
+      prompt: "What score did Aisha earn on the DIM exam?",
+      answers: ["678.3 points", "687.3 points", "638.7 points"],
+      correctIndex: 0,
+    },
+    {
+      prompt: "Which university has Aisha been admitted to?",
+      answers: ["ADA University", "SITE University", "Robotics University"],
+      correctIndex: 0,
+    },
+    {
+      prompt: "Which course is called Computing & Coding?",
+      answers: ["Hour of Code", "SITE 1101", "Robotics"],
+      correctIndex: 1,
+    },
+  ];
+
+  if (
+    !quizComplete ||
+    !quizQuestion ||
+    !quizCounter ||
+    !quizFeedback ||
+    !quizNext ||
+    !quizRestart ||
+    !quizResult ||
+    quizAnswers.length !== 3
+  ) {
+    throw new Error("The Know Aisha quiz is missing required page elements.");
+  }
+
+  let questionIndex = 0;
+  let score = 0;
+
+  const renderQuestion = () => {
+    const question = questions[questionIndex];
+    quizQuestion.textContent = question.prompt;
+    quizCounter.textContent = `Question ${questionIndex + 1} of ${questions.length}`;
+    quizFeedback.textContent = "";
+    quizFeedback.className = "quiz-feedback";
+    quizNext.hidden = true;
+    quizNext.textContent = questionIndex === questions.length - 1
+      ? "See my score"
+      : "Next question";
+
+    quizAnswers.forEach((button, index) => {
+      button.textContent = question.answers[index];
+      button.dataset.correct = String(index === question.correctIndex);
+      button.disabled = false;
+      button.setAttribute("aria-pressed", "false");
+      button.classList.remove("is-correct", "is-incorrect");
+    });
+  };
+
+  quizAnswers.forEach((button) => {
+    button.addEventListener("click", () => {
+      const isCorrect = button.dataset.correct === "true";
+      if (isCorrect) {
+        score += 1;
+      }
+
+      quizAnswers.forEach((answer) => {
+        answer.disabled = true;
+        answer.setAttribute("aria-pressed", String(answer === button));
+        if (answer.dataset.correct === "true") {
+          answer.classList.add("is-correct");
+        }
+      });
+      if (!isCorrect) {
+        button.classList.add("is-incorrect");
+      }
+
+      quizFeedback.textContent = isCorrect
+        ? "Correct! Nice work."
+        : `Not quite. The answer is ${questions[questionIndex].answers[questions[questionIndex].correctIndex]}.`;
+      quizFeedback.classList.add(isCorrect ? "is-correct" : "is-incorrect");
+      quizNext.hidden = false;
+    });
+  });
+
+  quizNext.addEventListener("click", () => {
+    questionIndex += 1;
+    if (questionIndex < questions.length) {
+      renderQuestion();
+      quizQuestion.focus();
+      return;
+    }
+
+    quizPlay.hidden = true;
+    quizComplete.hidden = false;
+    quizResult.textContent =
+      `Quest complete! You scored ${score} out of ${questions.length}. Thanks for getting to know Aisha!`;
+    quizRestart.focus();
+  });
+
+  quizRestart.addEventListener("click", () => {
+    questionIndex = 0;
+    score = 0;
+    quizComplete.hidden = true;
+    quizPlay.hidden = false;
+    renderQuestion();
+    quizQuestion.focus();
   });
 }
 

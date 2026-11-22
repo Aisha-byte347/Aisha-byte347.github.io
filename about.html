@@ -26,37 +26,39 @@
 
     <main>
       <section class="container page-intro" aria-labelledby="about-title">
-        <p class="eyebrow">My journey</p>
-        <h1 id="about-title">Milestones I’m building on.</h1>
+        <p class="eyebrow">Academic &amp; Life Quest</p>
+        <h1 id="about-title">My journey, one checkpoint at a time.</h1>
         <p class="lead">
-          Explore my academic and project milestones. Unlock a badge for each
-          achievement as you go.
+          Follow the milestones, unlock badges, earn XP, and see what you know
+          about my academic and project journey.
         </p>
       </section>
 
-      <section class="container journey-section" aria-label="Interactive milestones">
+      <section class="container journey-section" aria-label="Academic and life quest checkpoints">
         <div class="journey-header">
           <div>
-            <p class="eyebrow">Achievement trail</p>
-            <h2>Follow the journey</h2>
+            <p class="eyebrow">Quest map</p>
+            <h2>Choose a checkpoint</h2>
+            <p class="quest-instructions">Unlock any chapter to reveal its details and earn 25 XP.</p>
           </div>
-          <aside class="badge-progress" aria-label="Badge progress">
+          <aside class="badge-progress" aria-label="Quest progress">
             <div class="progress-label">
-              <span>Badges unlocked</span>
-              <strong id="badge-count" aria-live="polite">0 of 3</strong>
+              <span>Quest XP</span>
+              <strong id="quest-xp" aria-live="polite">0 / 100 XP</strong>
             </div>
             <div
               class="progress-track"
-              id="badge-progress"
+              id="quest-progress"
               role="progressbar"
-              aria-label="Achievement badges unlocked"
+              aria-label="Quest experience earned"
               aria-valuemin="0"
-              aria-valuemax="3"
+              aria-valuemax="100"
               aria-valuenow="0"
+              aria-valuetext="0 of 4 checkpoints unlocked"
             >
               <span class="progress-fill"></span>
             </div>
-            <button class="badge-reset" type="button" disabled>Reset badges</button>
+            <button class="badge-reset" type="button" disabled>Reset quest</button>
           </aside>
         </div>
 
@@ -64,52 +66,135 @@
           <li class="milestone">
             <span class="milestone-number" aria-hidden="true">01</span>
             <article class="milestone-card">
-              <p class="eyebrow">Exam milestone</p>
-              <h3>A score to be proud of</h3>
-              <p>I scored 678.3 points in the DIM exam.</p>
-              <button class="badge-button" type="button" aria-pressed="false" aria-label="DIM exam achievement badge">
-                <span class="badge-icon" aria-hidden="true">01</span>
-                <span class="badge-button-label">Unlock badge</span>
+              <div class="milestone-copy">
+                <p class="eyebrow">Checkpoint 01 · Academic achievement</p>
+                <h3>DIM Exam Achievement</h3>
+                <p>678.3 points on the DIM exam.</p>
+              </div>
+              <button class="quest-badge" type="button" aria-expanded="false" aria-controls="quest-detail-dim" aria-label="Toggle DIM Exam Achievement checkpoint" data-xp="25">
+                <span class="badge-flip">
+                  <span class="badge-face badge-front">
+                    <span class="badge-icon" aria-hidden="true">01</span>
+                    <span class="badge-copy">Unlock chapter<strong>+25 XP</strong></span>
+                  </span>
+                  <span class="badge-face badge-back" aria-hidden="true">
+                    <span class="badge-icon" aria-hidden="true">XP</span>
+                    <span class="badge-copy">Checkpoint cleared<strong>+25 XP</strong></span>
+                  </span>
+                </span>
               </button>
+              <div class="quest-detail" id="quest-detail-dim" hidden>
+                <p><strong>Fun fact</strong><span>I scored 678.3 points in the DIM exam.</span></p>
+                <p><strong>Skills shown</strong><span>Academic preparation and exam achievement.</span></p>
+              </div>
             </article>
           </li>
           <li class="milestone">
             <span class="milestone-number" aria-hidden="true">02</span>
             <article class="milestone-card">
-              <p class="eyebrow">Academic milestone</p>
-              <h3>Admitted to ADA University</h3>
-              <p>A new chapter in my academic journey.</p>
-              <button class="badge-button" type="button" aria-pressed="false" aria-label="ADA University admission achievement badge">
-                <span class="badge-icon" aria-hidden="true">02</span>
-                <span class="badge-button-label">Unlock badge</span>
+              <div class="milestone-copy">
+                <p class="eyebrow">Checkpoint 02 · University</p>
+                <h3>Admission to ADA University</h3>
+                <p>I have been admitted to ADA University.</p>
+              </div>
+              <button class="quest-badge" type="button" aria-expanded="false" aria-controls="quest-detail-ada" aria-label="Toggle ADA University admission checkpoint" data-xp="25">
+                <span class="badge-flip">
+                  <span class="badge-face badge-front">
+                    <span class="badge-icon" aria-hidden="true">02</span>
+                    <span class="badge-copy">Unlock chapter<strong>+25 XP</strong></span>
+                  </span>
+                  <span class="badge-face badge-back" aria-hidden="true">
+                    <span class="badge-icon" aria-hidden="true">XP</span>
+                    <span class="badge-copy">Checkpoint cleared<strong>+25 XP</strong></span>
+                  </span>
+                </span>
               </button>
+              <div class="quest-detail" id="quest-detail-ada" hidden>
+                <p><strong>Fun fact</strong><span>ADA University is my next academic chapter.</span></p>
+                <p><strong>Skills shown</strong><span>Academic dedication and preparation.</span></p>
+              </div>
             </article>
           </li>
           <li class="milestone">
             <span class="milestone-number" aria-hidden="true">03</span>
             <article class="milestone-card">
-              <p class="eyebrow">Team project</p>
-              <h3>Documenting how we work</h3>
-              <p>I documented the team's work process and we scored 8.5 points.</p>
-              <button class="badge-button" type="button" aria-pressed="false" aria-label="Team process documentation achievement badge">
-                <span class="badge-icon" aria-hidden="true">03</span>
-                <span class="badge-button-label">Unlock badge</span>
+              <div class="milestone-copy">
+                <p class="eyebrow">Checkpoint 03 · Computing &amp; coding</p>
+                <h3>SITE 1101: Computing &amp; Coding</h3>
+                <p>A new course chapter in computing and coding.</p>
+              </div>
+              <button class="quest-badge" type="button" aria-expanded="false" aria-controls="quest-detail-site" aria-label="Toggle SITE 1101 checkpoint" data-xp="25">
+                <span class="badge-flip">
+                  <span class="badge-face badge-front">
+                    <span class="badge-icon" aria-hidden="true">03</span>
+                    <span class="badge-copy">Unlock chapter<strong>+25 XP</strong></span>
+                  </span>
+                  <span class="badge-face badge-back" aria-hidden="true">
+                    <span class="badge-icon" aria-hidden="true">XP</span>
+                    <span class="badge-copy">Checkpoint cleared<strong>+25 XP</strong></span>
+                  </span>
+                </span>
               </button>
+              <div class="quest-detail" id="quest-detail-site" hidden>
+                <p><strong>Fun fact</strong><span>SITE 1101 is Computing &amp; Coding.</span></p>
+                <p><strong>Skills in focus</strong><span>Building computing and coding foundations.</span></p>
+              </div>
             </article>
           </li>
           <li class="milestone">
             <span class="milestone-number" aria-hidden="true">04</span>
-            <article class="milestone-card milestone-current">
-              <p class="eyebrow">In progress</p>
-              <h3>What I’m exploring next</h3>
-              <p>Hour of Code is coming soon, and we are now working on Robotics.</p>
-              <div class="project-statuses" aria-label="Current project statuses">
-                <span>Hour of Code · Soon</span>
-                <span>Robotics · In progress</span>
+            <article class="milestone-card">
+              <div class="milestone-copy">
+                <p class="eyebrow">Checkpoint 04 · Upcoming projects</p>
+                <h3>Hour of Code &amp; Robotics</h3>
+                <p>Hour of Code is coming soon, and we are now working on Robotics.</p>
+              </div>
+              <button class="quest-badge" type="button" aria-expanded="false" aria-controls="quest-detail-projects" aria-label="Toggle upcoming projects checkpoint" data-xp="25">
+                <span class="badge-flip">
+                  <span class="badge-face badge-front">
+                    <span class="badge-icon" aria-hidden="true">04</span>
+                    <span class="badge-copy">Unlock chapter<strong>+25 XP</strong></span>
+                  </span>
+                  <span class="badge-face badge-back" aria-hidden="true">
+                    <span class="badge-icon" aria-hidden="true">XP</span>
+                    <span class="badge-copy">Checkpoint cleared<strong>+25 XP</strong></span>
+                  </span>
+                </span>
+              </button>
+              <div class="quest-detail" id="quest-detail-projects" hidden>
+                <p><strong>Fun fact</strong><span>Hour of Code is coming soon; Robotics is underway.</span></p>
+                <p><strong>Skills in focus</strong><span>Exploring coding and robotics through projects.</span></p>
               </div>
             </article>
           </li>
         </ol>
+      </section>
+
+      <section class="container quiz-section" aria-labelledby="quiz-title">
+        <div class="quiz-card">
+          <p class="eyebrow">Bonus round</p>
+          <h2 id="quiz-title">Know Aisha?</h2>
+          <p class="quiz-intro">Answer three quick questions about my journey.</p>
+
+          <div class="quiz-play" id="quiz-play">
+            <p class="quiz-counter" id="quiz-counter">Question 1 of 3</p>
+            <h3 class="quiz-question" id="quiz-question" tabindex="-1">What score did Aisha earn on the DIM exam?</h3>
+            <div class="quiz-options" role="group" aria-labelledby="quiz-question">
+              <button class="quiz-answer" type="button" aria-pressed="false" data-correct="true">678.3 points</button>
+              <button class="quiz-answer" type="button" aria-pressed="false" data-correct="false">687.3 points</button>
+              <button class="quiz-answer" type="button" aria-pressed="false" data-correct="false">638.7 points</button>
+            </div>
+            <p class="quiz-feedback" id="quiz-feedback" role="status" aria-live="polite"></p>
+            <button class="button-link quiz-next" id="quiz-next" type="button" hidden>Next question</button>
+          </div>
+
+          <div class="quiz-complete" id="quiz-complete" hidden>
+            <p class="eyebrow">Quest complete!</p>
+            <h3>Thanks for getting to know Aisha.</h3>
+            <p id="quiz-result" role="status" aria-live="polite"></p>
+            <button class="button-link" id="quiz-restart" type="button">Play again</button>
+          </div>
+        </div>
       </section>
     </main>
 
